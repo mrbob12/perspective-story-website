@@ -12,13 +12,13 @@ export default function Footer() {
             THE PERSPECTIVE STORY
           </h2>
           <p className="font-sans text-xs md:text-sm leading-relaxed max-w-sm">
-            We don't just capture weddings. We preserve legacies. Cinematic storytelling from Maharashtra to worldwide destinations, since 2017.
+            We don&apos;t just capture weddings. We preserve legacies. Cinematic storytelling from Maharashtra to worldwide destinations, since 2017.
           </p>
           <div className="flex space-x-6 pt-2 md:pt-4 font-sans tracking-widest text-[10px] md:text-xs uppercase">
             <Link href="#" className="hover:text-champagne transition-colors py-2 md:py-0">
               Instagram
             </Link>
-            <Link href="#" className="hover:text-champagne transition-colors py-2 md:py-0">
+            <Link href="https://www.youtube.com/@ThePerspectiveStory" target="_blank" rel="noopener noreferrer" className="hover:text-champagne transition-colors py-2 md:py-0">
               YouTube
             </Link>
             <Link href="#" className="hover:text-champagne transition-colors py-2 md:py-0">

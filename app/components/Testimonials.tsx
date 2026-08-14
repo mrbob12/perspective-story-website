@@ -62,7 +62,7 @@ export default function Testimonials() {
               <Quote className="text-champagne/30 w-10 h-10 md:w-12 md:h-12 absolute top-6 right-6 group-hover:text-champagne transition-colors duration-500" />
               <div className="mt-6 md:mt-8">
                 <p className="font-sans text-sm md:text-base text-matte-black/80 leading-relaxed italic mb-6 md:mb-8 relative z-10">
-                  "{testimonial.text}"
+                  &ldquo;{testimonial.text}&rdquo;
                 </p>
                 <div>
                   <h4 className="font-serif text-lg md:text-xl text-matte-black">{testimonial.name}</h4>

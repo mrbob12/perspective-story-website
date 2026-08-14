@@ -2,74 +2,175 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { Camera, Film, Sparkles, MapPin } from "lucide-react";
 
 export default function About() {
+  const founders = [
+    {
+      name: "Bobby Raut",
+      role: "Co-Founder & Principal Visual Artist",
+      specialty: "Fine-Art Photography & Editorial Lighting",
+      image: "/images/bobby_raut.png",
+      experience: "1000+ Weddings Documented",
+      quote: "We don't just take pictures; we preserve the raw, unspoken glances that words can never replicate.",
+      icon: Camera,
+    },
+    {
+      name: "Gaurav Raut",
+      role: "Co-Founder & Creative Director",
+      specialty: "Cinematography & Narrative Direction",
+      image: "/images/gaurav_raut.jpg",
+      experience: "8+ Years Directing",
+      quote: "Every wedding has an unscripted heartbeat. Our mission is to frame it with timeless cinematic grace.",
+      icon: Film,
+    },
+  ];
+
   return (
-    <section id="about" className="py-20 md:py-40 bg-ivory text-matte-black overflow-hidden">
+    <section id="about" className="py-24 md:py-36 bg-ivory text-matte-black overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        
+        {/* Top Story Header & Philosophy */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center mb-20 md:mb-28">
           
-          {/* Text Content */}
           <motion.div 
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 1 }}
-            className="space-y-6 md:space-y-8 order-2 lg:order-1"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="lg:col-span-7 space-y-6"
           >
             <div className="flex items-center space-x-4">
-              <div className="h-[1px] w-8 md:w-12 bg-champagne"></div>
-              <span className="uppercase tracking-widest text-[10px] md:text-xs font-semibold text-champagne">Our Story</span>
+              <div className="h-[1px] w-10 bg-champagne"></div>
+              <span className="uppercase tracking-[0.3em] text-[10px] md:text-xs font-semibold text-champagne">
+                Our Story & Philosophy
+              </span>
             </div>
             
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl leading-[1.2] md:leading-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl leading-[1.2] text-matte-black">
               Capturing authentic emotions & timeless stories.
             </h2>
             
-            <p className="font-sans text-sm md:text-base text-matte-black/70 leading-relaxed">
-              Founded in 2017 by Gaurav Raut and Bobby Raut, The Perspective Story was born from a shared passion for cinematic storytelling. We believe that every wedding is a unique piece of art waiting to be framed. 
+            <p className="font-sans text-sm sm:text-base text-matte-black/75 leading-relaxed">
+              Founded in 2017 by <strong>Gaurav Raut</strong> and <strong>Bobby Raut</strong>, <span className="text-matte-black font-semibold">The Perspective Story</span> was born from an obsession with authentic visual poetry. We believe a wedding is not a photoshoot — it is an emotional legacy waiting to be preserved for generations.
             </p>
-            <p className="font-sans text-sm md:text-base text-matte-black/70 leading-relaxed">
-              As destination wedding specialists, we travel across Maharashtra and the globe to freeze your fleeting moments into eternal memories. Our approach blends luxury editorial aesthetics with raw, unfiltered emotions.
+
+            <p className="font-sans text-sm sm:text-base text-matte-black/75 leading-relaxed">
+              Based in Nagpur and travelling across India and worldwide destinations, our bespoke team blends high-fashion editorial lighting with unobtrusive documentary storytelling.
             </p>
-            
-            <div className="pt-4 md:pt-6 grid grid-cols-2 gap-4 md:gap-8">
-              <div>
-                <h4 className="font-serif text-2xl md:text-3xl text-champagne mb-1 md:mb-2">1000+</h4>
-                <p className="text-[10px] md:text-xs uppercase tracking-wider text-matte-black/60">Weddings Captured</p>
-              </div>
-              <div>
-                <h4 className="font-serif text-2xl md:text-3xl text-champagne mb-1 md:mb-2">8+</h4>
-                <p className="text-[10px] md:text-xs uppercase tracking-wider text-matte-black/60">Years Experience</p>
-              </div>
-            </div>
           </motion.div>
 
-          {/* Image Content */}
           <motion.div 
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 1 }}
-            className="relative h-[400px] sm:h-[500px] md:h-[600px] w-full order-1 lg:order-2 mb-8 lg:mb-0"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="lg:col-span-5 grid grid-cols-2 gap-4 sm:gap-6 bg-matte-black text-ivory p-8 rounded-3xl border border-champagne/20 shadow-xl"
           >
-            <div className="absolute top-0 right-0 w-4/5 h-4/5 bg-soft-beige -z-10 translate-x-3 -translate-y-3 md:translate-x-4 md:-translate-y-4"></div>
-            <div className="relative w-full h-full overflow-hidden shadow-2xl">
-              <Image
-                src="/images/founder.png"
-                alt="Gaurav & Bobby Raut - Founders"
-                fill
-                className="object-cover"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-matte-black/90 via-matte-black/60 to-transparent p-6 md:p-8">
-                <p className="text-ivory font-serif text-lg md:text-xl">Gaurav Raut & Bobby Raut</p>
-                <p className="text-champagne text-[10px] md:text-xs uppercase tracking-widest mt-1">Founders & Lead Artists</p>
+            <div className="p-4 bg-white/5 rounded-2xl border border-white/5">
+              <h4 className="font-serif text-3xl sm:text-4xl text-champagne mb-1">1000+</h4>
+              <p className="text-[10px] uppercase tracking-widest text-ivory/60">Weddings Documented</p>
+            </div>
+
+            <div className="p-4 bg-white/5 rounded-2xl border border-white/5">
+              <h4 className="font-serif text-3xl sm:text-4xl text-champagne mb-1">8+</h4>
+              <p className="text-[10px] uppercase tracking-widest text-ivory/60">Years of Mastery</p>
+            </div>
+
+            <div className="p-4 bg-white/5 rounded-2xl border border-white/5">
+              <h4 className="font-serif text-3xl sm:text-4xl text-champagne mb-1">100%</h4>
+              <p className="text-[10px] uppercase tracking-widest text-ivory/60">Bespoke Curation</p>
+            </div>
+
+            <div className="p-4 bg-white/5 rounded-2xl border border-white/5 flex flex-col justify-center">
+              <div className="flex items-center space-x-1.5 text-champagne mb-1">
+                <MapPin size={16} />
+                <span className="text-xs font-semibold uppercase tracking-wider">Nagpur</span>
               </div>
+              <p className="text-[10px] uppercase tracking-widest text-ivory/60">To Worldwide</p>
             </div>
           </motion.div>
-
         </div>
+
+        {/* Meet The Owners & Founders Duo Showcase */}
+        <div>
+          <div className="text-center mb-12">
+            <span className="uppercase tracking-[0.3em] text-[10px] md:text-xs font-semibold text-champagne block mb-2">
+              The Visionaries
+            </span>
+            <h3 className="font-serif text-2xl sm:text-3xl md:text-4xl text-matte-black">
+              Meet The Founders & Lead Artists
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
+            {founders.map((founder, idx) => {
+              const Icon = founder.icon;
+              return (
+                <motion.div
+                  key={founder.name}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.7, delay: idx * 0.2 }}
+                  className="bg-matte-black text-ivory rounded-3xl overflow-hidden border border-champagne/20 shadow-2xl flex flex-col group hover:border-champagne/50 transition-all duration-500"
+                >
+                  {/* Portrait Container */}
+                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-black/50">
+                    <Image
+                      src={founder.image}
+                      alt={`${founder.name} - ${founder.role}`}
+                      fill
+                      quality={85}
+                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                    />
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-matte-black via-matte-black/20 to-transparent" />
+
+                    {/* Floating Specialty Tag */}
+                    <div className="absolute top-4 right-4 bg-matte-black/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-champagne/30 flex items-center space-x-2 text-[10px] text-champagne uppercase tracking-widest font-semibold">
+                      <Icon size={12} />
+                      <span>{founder.experience}</span>
+                    </div>
+
+                    {/* Name & Title on Image Base */}
+                    <div className="absolute bottom-4 left-6 right-6">
+                      <h4 className="font-serif text-2xl sm:text-3xl text-ivory mb-0.5">
+                        {founder.name}
+                      </h4>
+                      <p className="text-champagne text-xs uppercase tracking-widest font-medium">
+                        {founder.role}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Card Content & Director Quote */}
+                  <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center space-x-2 text-xs text-ivory/60">
+                        <Sparkles size={14} className="text-champagne" />
+                        <span className="uppercase tracking-wider text-[10px] font-semibold text-ivory/80">
+                          {founder.specialty}
+                        </span>
+                      </div>
+
+                      <blockquote className="font-serif italic text-sm sm:text-base text-ivory/80 leading-relaxed border-l-2 border-champagne pl-4 my-2">
+                        &ldquo;{founder.quote}&rdquo;
+                      </blockquote>
+                    </div>
+
+                    <div className="pt-2 border-t border-white/10 flex justify-between items-center text-[10px] uppercase tracking-widest text-ivory/50">
+                      <span>The Perspective Story</span>
+                      <span className="text-champagne font-semibold">Owner & Director</span>
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+
       </div>
     </section>
   );

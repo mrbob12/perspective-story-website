@@ -7,32 +7,38 @@ const services = [
   {
     title: "Wedding Photography",
     description: "Candid, emotional, and timeless photography that captures the true essence of your big day.",
-    icon: <Camera size={32} strokeWidth={1.5} />,
+    icon: <Camera size={28} strokeWidth={1.5} />,
+    inclusions: ["Candid & Fine-Art Masters", "Unlimited High-Res Deliveries", "Master Color Grading"],
   },
   {
-    title: "Wedding Films",
-    description: "Cinematic storytelling through motion, creating a movie where you are the stars.",
-    icon: <Film size={32} strokeWidth={1.5} />,
+    title: "Cinematic Wedding Films",
+    description: "Emotion-driven cinematic storytelling through motion, creating a feature film where you are the stars.",
+    icon: <Film size={28} strokeWidth={1.5} />,
+    inclusions: ["4K Cinema Cameras", "Licensed Soundtrack Scoring", "Same-Day Instagram Teaser"],
   },
   {
-    title: "Pre-Wedding Shoots",
-    description: "Creative, styled sessions in beautiful locations to tell your unique love story before the wedding.",
-    icon: <Heart size={32} strokeWidth={1.5} />,
+    title: "Pre-Wedding Conceptuals",
+    description: "Creative, styled sessions in dramatic locations to narrate your unique love story before the wedding.",
+    icon: <Heart size={28} strokeWidth={1.5} />,
+    inclusions: ["Styling & Moodboard Curation", "Location Scouting Support", "Drone Landscape Frames"],
   },
   {
     title: "Destination Weddings",
-    description: "We travel globally to capture your celebration, bringing our editorial aesthetic anywhere in the world.",
-    icon: <Plane size={32} strokeWidth={1.5} />,
+    description: "We travel globally to capture your multi-day celebration, bringing our editorial aesthetic anywhere in the world.",
+    icon: <Plane size={28} strokeWidth={1.5} />,
+    inclusions: ["All-Inclusive Travel Crew", "Multi-Venue Logistics", "Full Ceremony Multicam"],
   },
   {
-    title: "Couple Portraits",
-    description: "Intimate and styled portrait sessions designed to highlight your chemistry.",
-    icon: <Users size={32} strokeWidth={1.5} />,
+    title: "Editorial Couple Portraits",
+    description: "Intimate, high-fashion styled portrait sessions crafted with natural light and romantic compositions.",
+    icon: <Users size={28} strokeWidth={1.5} />,
+    inclusions: ["Posing & Lighting Direction", "Retouched Master Prints", "Digital Vault Access"],
   },
   {
-    title: "Family Events",
-    description: "Documenting the joy, rituals, and togetherness of your extended family celebrations.",
-    icon: <PartyPopper size={32} strokeWidth={1.5} />,
+    title: "Heirloom Albums & Archive",
+    description: "Custom hand-bound Italian leather and linen albums designed to safeguard your family legacy forever.",
+    icon: <PartyPopper size={28} strokeWidth={1.5} />,
+    inclusions: ["Archival Fuji Crystal Paper", "Custom Engraved Box", "Perpetual Cloud Storage"],
   },
 ];
 
@@ -76,9 +82,18 @@ export default function Services() {
                 {service.icon}
               </div>
               <h3 className="font-serif text-xl md:text-2xl mb-3 md:mb-4">{service.title}</h3>
-              <p className="text-matte-black/70 text-sm leading-relaxed">
+              <p className="text-matte-black/70 text-sm leading-relaxed mb-6">
                 {service.description}
               </p>
+
+              <div className="pt-4 border-t border-champagne/20 space-y-2">
+                {service.inclusions.map((inc, i) => (
+                  <div key={i} className="flex items-center space-x-2 text-xs text-matte-black/80">
+                    <span className="w-1.5 h-1.5 rounded-full bg-champagne shrink-0"></span>
+                    <span>{inc}</span>
+                  </div>
+                ))}
+              </div>
             </motion.div>
           ))}
         </div>

@@ -1,14 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --background: #FFFFF0; /* Ivory */
-  --foreground: #1A1A1A; /* Matte Black */
+  /* Premium Palette */
+  --background: #0D0D0D; /* Very dark matte black, premium feel */
+  --foreground: #FFFFF0; /* Soft warm ivory for high-contrast reading */
   
   --color-ivory: #FFFFF0;
-  --color-matte-black: #1A1A1A;
+  --color-matte-black: #0D0D0D;
   --color-champagne: #D4AF37;
   --color-champagne-light: #F7E7CE;
-  --color-soft-beige: #F5F5DC;
+  --color-soft-beige: #1C1C1C; /* Dark gray for cards */
+  
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-shadow: rgba(0, 0, 0, 0.4);
+  
+  /* Fonts - elegant Google Fonts import style */
+  --font-heading: 'Outfit', 'Playfair Display', serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  
+  /* Layout tokens */
+  --radius-capsule: 9999px;
+  --radius-card: 16px;
+  --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.2s ease;
 }
 
 @theme inline {
@@ -20,19 +34,114 @@
   --color-champagne-light: var(--color-champagne-light);
   --color-soft-beige: var(--color-soft-beige);
   
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-playfair), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #1A1A1A;
-    --foreground: #FFFFF0;
-  }
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-heading), ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-rengok: var(--font-rengok-local), serif;
+  --font-script: var(--font-pinyon), cursive;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0D0D0D;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FFFFF0;
+}
+
+/* Custom Glassmorphism Capsule Navbar */
+.nav-capsule {
+  background: rgba(13, 13, 13, 0.5);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  padding: 8px 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: var(--transition-smooth);
+}
+
+.nav-capsule:hover {
+  border-color: rgba(212, 175, 55, 0.3);
+  box-shadow: 0 10px 40px rgba(212, 175, 55, 0.05);
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: rgba(28, 28, 28, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-card);
+  transition: var(--transition-smooth);
+}
+
+.glass-card:hover {
+  border-color: rgba(212, 175, 55, 0.2);
+  background: rgba(28, 28, 28, 0.6);
+  transform: translateY(-4px);
+}
+
+/* Text styles */
+.text-stroke {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+  color: transparent;
+  transition: var(--transition-smooth);
+}
+
+.text-stroke:hover {
+  -webkit-text-stroke: 1px #D4AF37;
+}
+
+/* Masonry grid hover elements */
+.portfolio-overlay {
+  background: linear-gradient(to top, rgba(13, 13, 13, 0.95) 0%, rgba(13, 13, 13, 0.4) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .portfolio-overlay {
+  opacity: 1;
+}
+
+/* Cinematic horizontal divider */
+.cinematic-line {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(212, 175, 55, 0.5), transparent);
+}
+
+/* Archival Fine-Art Paper Background Texture (from user reference spread) */
+.archival-paper-bg {
+  background-color: #F7F5EE;
+  background-image: 
+    radial-gradient(rgba(60, 50, 40, 0.04) 1px, transparent 1px),
+    radial-gradient(rgba(60, 50, 40, 0.02) 1px, #F7F5EE 1px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  color: #1A1A18;
+}
+
+/* Photobook page editorial border & elevation */
+.photobook-frame {
+  box-shadow: 0 30px 70px -10px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.photobook-paper-sheet {
+  background-color: #FAF8F2;
+  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.25), 0 0 1px 1px rgba(0, 0, 0, 0.05);
 }
